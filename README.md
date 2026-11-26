@@ -1,82 +1,28 @@
-# xtool
+# xtool — legacy ARMv7 fork
 
-Cross-platform Xcode replacement. Build and deploy iOS apps with SwiftPM on Linux, Windows, and macOS.
+This is a fork of [xtool-org/xtool](https://github.com/xtool-org/xtool).
+The `legacy-armv7` branch adds a command for building CMake objects for
+older iOS targets.
 
-> [!NOTE]
->
-> xtool 2.0 is now in beta, with support for hot reloading, building Xcode projects, and compiling macOS apps! Feedback welcome. See [#449](https://github.com/xtool-org/xtool/pull/449) for details.
+## Build ARMv7 objects
 
-## Overview
+Build this branch with `swift build --product xtool` (Swift 6.2+). The binary
+is at `.build/debug/xtool`.
 
-xtool is a cross-platform (Linux/WSL/macOS) tool that replicates Xcode functionality with open standards.
+Run from a CMake project with an `ios-armv7` configure and build preset:
 
-✅ Build a SwiftPM package into an iOS app
-
-✅ Sign and install iOS apps
-
-✅ Interact with Apple Developer Services programmatically
-
-## Getting Started
-
-1. Follow the guide to install `xtool`
-    - [Installation (Linux/Windows)](https://xtool.sh/documentation/xtooldocs/installation-linux)
-    - [Installation (macOS)](https://xtool.sh/documentation/xtooldocs/installation-macos)
-2. Create and run your first xtool-powered app by following the [tutorial](https://xtool.sh/tutorials/xtooldocs/first-app)!
-
-### ARMv7 object builds
-
-The `legacy-armv7` branch adds `xtool dev build-armv7` for CMake projects. Run
-it from a project with an `ios-armv7` configure and build preset. To select
-another pair of presets, use `xtool dev build-armv7 --preset <name>`.
-
-This command calls CMake directly. The project's toolchain controls the compiler
-and SDK; xtool does not install them, link an app, or sign the output.
-
-## Examples
-
-### Screenshot
-
-![A screenshot of xtool being invoked from VSCode](Documentation/xtool.docc/Resources/Cover.png)
-
-### Command line interface
-
-```bash
-$ xtool --help
-OVERVIEW: Cross-platform Xcode replacement
-
-USAGE: xtool <subcommand>
-
-OPTIONS:
-  -h, --help              Show help information.
-
-CONFIGURATION SUBCOMMANDS:
-  setup                   Set up xtool for iOS development
-  auth                    Manage Apple Developer Services authentication
-  sdk                     Manage the Darwin Swift SDK
-
-DEVELOPMENT SUBCOMMANDS:
-  new                     Create a new xtool SwiftPM project
-  dev                     Build and run an xtool SwiftPM project
-  ds                      Interact with Apple Developer Services
-
-DEVICE SUBCOMMANDS:
-  devices                 List devices
-  install                 Install an ipa file to your device
-  uninstall               Uninstall an installed app
-  launch                  Launch an installed app
-
-  See 'xtool help <subcommand>' for detailed help.
+```sh
+xtool dev build-armv7
 ```
 
-### Library
+Use `--preset <name>` to select another preset. The project’s CMake toolchain
+chooses the compiler and SDK. This command does not install the SDK, package
+an app, or sign anything.
 
-You can consume xtool itself as a Swift Package, to enable your own app to interact with Apple Developer Services, iOS devices, and more. You can use this by adding `XKit` or `XToolSupport` as a SwiftPM dependency.
+## Using upstream xtool
 
-Note: while we aim to uphold semver semantics on the CLI interface (breaking change = major version bump), the Swift interface does not offer the same guarantees.
-
-```swift
-// package dependency:
-.package(url: "https://github.com/xtool-org/xtool", .upToNextMinor(from: "1.2.0"))
-// target dependency:
-.product(name: "XKit", package: "xtool")
-```
+For the standard SwiftPM app workflow, see the installation guides for
+[Linux and WSL](https://xtool.sh/documentation/xtooldocs/installation-linux)
+and [macOS](https://xtool.sh/documentation/xtooldocs/installation-macos),
+or start with the [first-app tutorial](https://xtool.sh/tutorials/xtooldocs/first-app).
+`xtool --help` lists the available commands.
