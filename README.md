@@ -23,6 +23,15 @@ xtool is a cross-platform (Linux/WSL/macOS) tool that replicates Xcode functiona
     - [Installation (macOS)](https://xtool.sh/documentation/xtooldocs/installation-macos)
 2. Create and run your first xtool-powered app by following the [tutorial](https://xtool.sh/tutorials/xtooldocs/first-app)!
 
+### ARMv7 object builds
+
+The `legacy-armv7` branch adds `xtool dev build-armv7` for CMake projects. Run
+it from a project with an `ios-armv7` configure and build preset. To select
+another pair of presets, use `xtool dev build-armv7 --preset <name>`.
+
+This command calls CMake directly. The project's toolchain controls the compiler
+and SDK; xtool does not install them, link an app, or sign the output.
+
 ## Examples
 
 ### Screenshot

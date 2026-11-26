@@ -284,6 +284,7 @@ struct DevCommand: AsyncParsableCommand {
         subcommands: [
             DevXcodeCommand.self,
             DevBuildCommand.self,
+            DevARMv7BuildCommand.self,
             DevRunCommand.self,
             DevBSPCommand.self,
         ],
